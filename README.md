@@ -6,7 +6,7 @@
 
 **Whole-body control, teleoperation, dexterous hands, and holographic view for Unitree H2 and H2-Plus.**
 
-[**🌐 Project Page**](https://wbc.xvirobotics.com/) &nbsp;·&nbsp; [**🎬 Video**](https://wbc.xvirobotics.com/#robot)
+[**🌐 Project Page**](https://wbc.xvirobotics.com/) &nbsp;·&nbsp; [**🎬 Video**](https://x.com/XVIRobotics/status/2137916533561237546)
 
 [![Release](https://img.shields.io/badge/Release-v1.0-D6C7F7?style=flat&labelColor=334155)](docs/CHANGELOG.md)
 [![Robot](https://img.shields.io/badge/Robot-H2_%C2%B7_H2--Plus-A8D8EA?style=flat&labelColor=334155)](docs/GETTING_STARTED.md)
