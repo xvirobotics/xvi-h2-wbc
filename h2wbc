@@ -1,0 +1,189 @@
+#!/usr/bin/env bash
+# Unified CLI for the XVI H2 Whole-Body Control (WBC) Runtime.
+# Run `./h2wbc --help` for available commands.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+cd "$ROOT"
+
+usage() {
+  cat <<'USAGE'
+XVI H2 WBC Runtime CLI
+
+Usage:
+  ./h2wbc replay [--list | --dry-run] [--no-planner] [--keyboard] [clip]
+      Unitree gamepad PLANNER <-> REPLAY (default) or static offline motion replay
+      (clips: dance, lunge, squat)
+
+  ./h2wbc teleop <mode> [check | shadow | live] [args...]
+      Modes:
+        body       Body teleop (GPU locomotion planner + PICO POSE)
+        hands      Body teleop + Wuji Hand 2 controller-grasp (start `holo up hands-only` first)
+        holo       Holographic FPV + external neck follow + optional controller hands
+        wuji       Body teleop + adaptive bare-hand 20-DoF Wuji Hand 2 switching (supports shadow)
+        wuji-holo  Holographic FPV + external neck follow + adaptive bare-hand switching (supports shadow)
+
+  ./h2wbc holo <up|down|rec|status|...> [args...]
+      Manage holographic camera, head-follow, hand-controller, and recording services
+
+  ./h2wbc download [args...]      Download & SHA-256 verify v1.0 models/assets (scripts/download_models.py)
+  ./h2wbc prepare [args...]       Build C++ controller/TRT engines and run 24-case preflight
+  ./h2wbc check [args...]         Run motor-free host diagnostics (scripts/check_host.py)
+  ./h2wbc eval <log_dir> [--json] Score a motion replay log (scripts/eval_replay_log.py)
+  ./h2wbc probe-hands [args...]   Probe Wuji Hand 2 USB/Ethernet hardware (motor-free)
+  ./h2wbc read-eeprom [args...]   Read stereo camera EEPROM and write optics calibration JSON
+  ./h2wbc lint [--fix]            Run ruff + black lint and format checks
+USAGE
+}
+
+cmd="${1:-}"
+[ -z "$cmd" ] || [ "$cmd" = "-h" ] || [ "$cmd" = "--help" ] && { usage; exit 0; }
+shift
+
+case "$cmd" in
+  replay)
+    MOTION=""
+    KEYBOARD=""
+    NO_PLANNER=""
+    DRY_RUN=""
+    LIST_ONLY=""
+    for arg in "$@"; do
+      case "$arg" in
+        --list|-l) LIST_ONLY=1 ;;
+        --keyboard|-k) KEYBOARD="--keyboard" ;;
+        --no-planner) NO_PLANNER=1 ;;
+        --dry-run|-n) DRY_RUN="--dry-run" ;;
+        --help|-h) usage; exit 0 ;;
+        -*)
+          echo "unknown replay option: $arg" >&2
+          usage >&2
+          exit 2
+          ;;
+        *)
+          if [ -n "$MOTION" ]; then
+            echo "unexpected extra replay argument: $arg" >&2
+            exit 2
+          fi
+          MOTION="$arg"
+          ;;
+      esac
+    done
+    if [ -n "$LIST_ONLY" ]; then
+      exec /usr/bin/python3 "$ROOT/runtime/cli/launch.py" --list-motions
+    fi
+    if [ -n "$KEYBOARD" ] || [ -n "$NO_PLANNER" ]; then
+      if [ -z "$DRY_RUN" ]; then
+        export H2WBC_HARDWARE_ACK=H2WBC_TELEOP
+      fi
+      CMD=(/usr/bin/python3 "$ROOT/runtime/cli/launch.py" --mode replay)
+      [ -n "$MOTION" ] && CMD+=(--motion "$MOTION")
+      [ -n "$KEYBOARD" ] && CMD+=("$KEYBOARD")
+      [ -n "$DRY_RUN" ] && CMD+=("$DRY_RUN")
+      exec "${CMD[@]}"
+    else
+      CMD=(/usr/bin/python3 "$ROOT/runtime/cli/replay_planner.py")
+      [ -n "$MOTION" ] && CMD+=(--motion "$MOTION")
+      [ -n "$DRY_RUN" ] && CMD+=("$DRY_RUN")
+      exec "${CMD[@]}"
+    fi
+    ;;
+
+  teleop)
+    sub="${1:-}"
+    [ -z "$sub" ] && { usage >&2; exit 2; }
+    shift
+    case "$sub" in
+      body|hands|holo|wuji|wuji-holo) ;;
+      -h|--help) usage; exit 0 ;;
+      *) echo "unknown teleop mode: $sub" >&2; usage >&2; exit 2 ;;
+    esac
+
+    action="live"
+    if [ "$#" -gt 0 ]; then
+      case "$1" in
+        check|--check)   action="check"; shift ;;
+        shadow|--shadow) action="shadow"; shift ;;
+        live|--live)     action="live"; shift ;;
+        -h|--help)       usage; exit 0 ;;
+        -*)              action="live" ;;
+        *)
+          echo "unknown teleop action '$1' (expected check, shadow, or live)" >&2
+          exit 2
+          ;;
+      esac
+    fi
+
+    case "$sub" in
+      body|hands|holo)
+        if [ "$action" = "shadow" ]; then
+          echo "error: 'shadow' mode is only supported for 'wuji' and 'wuji-holo' (not '$sub')" >&2
+          exit 2
+        fi
+        mode_flag=""
+        [ "$action" = "check" ] && mode_flag="--check"
+        if [ "$sub" = "hands" ]; then
+          export XVI_TELEOP_XR_BUS_ENDPOINT="${XVI_TELEOP_XR_BUS_ENDPOINT:-ipc:///tmp/xvi-teleop-xr.ipc}"
+        elif [ "$sub" = "holo" ]; then
+          export H2WBC_HEAD_CONTROL_MODE="${H2WBC_HEAD_CONTROL_MODE:-external_ipc}"
+          export H2WBC_HEAD_IPC_HOST="${H2WBC_HEAD_IPC_HOST:-127.0.0.1}"
+          export H2WBC_HEAD_IPC_PORT="${H2WBC_HEAD_IPC_PORT:-5588}"
+          export XVI_TELEOP_XR_BUS_ENDPOINT="${XVI_TELEOP_XR_BUS_ENDPOINT:-ipc:///tmp/xvi-teleop-xr.ipc}"
+        fi
+        exec /usr/bin/python3 "$ROOT/runtime/sidecar/one_command.py" ${mode_flag:+"$mode_flag"} "$@"
+        ;;
+      wuji|wuji-holo)
+        case "$action" in
+          check)  mode_flag="--check" ;;
+          shadow) mode_flag="--input-check" ;;
+          live)   mode_flag="--live" ;;
+        esac
+        if [ "$sub" = "wuji-holo" ]; then
+          export H2WBC_HEAD_CONTROL_MODE="${H2WBC_HEAD_CONTROL_MODE:-external_ipc}"
+          export H2WBC_HEAD_IPC_HOST="${H2WBC_HEAD_IPC_HOST:-127.0.0.1}"
+          export H2WBC_HEAD_IPC_PORT="${H2WBC_HEAD_IPC_PORT:-5588}"
+          export XVI_TELEOP_XR_BUS_ENDPOINT="${XVI_TELEOP_XR_BUS_ENDPOINT:-ipc:///tmp/xvi-teleop-xr.ipc}"
+        fi
+        exec /usr/bin/python3 "$ROOT/runtime/integration/one_command.py" "$mode_flag" "$@"
+        ;;
+    esac
+    ;;
+
+  holo)
+    sub="${1:-}"
+    [ -z "$sub" ] && { usage >&2; exit 2; }
+    shift
+    case "$sub" in
+      up)   exec bash "$ROOT/scripts/holo_up.sh" "$@" ;;
+      down) exec bash "$ROOT/scripts/holo_down.sh" "$@" ;;
+      rec)  exec bash "$ROOT/scripts/holo_rec.sh" "$@" ;;
+      *)    exec /usr/bin/python3 "$ROOT/runtime/cli/h2ctl.py" "$sub" "$@" ;;
+    esac
+    ;;
+
+  download)
+    exec /usr/bin/python3 "$ROOT/scripts/download_models.py" "$@"
+    ;;
+  prepare)
+    exec /usr/bin/python3 "$ROOT/scripts/prepare.py" "$@"
+    ;;
+  check)
+    exec /usr/bin/python3 "$ROOT/scripts/check_host.py" "$@"
+    ;;
+  eval)
+    exec /usr/bin/python3 "$ROOT/scripts/eval_replay_log.py" "$@"
+    ;;
+  probe-hands)
+    PY="$(/usr/bin/python3 "$ROOT/runtime/cli/host.py" XVI_TELEOP_PYTHON)"
+    exec "$PY" "$ROOT/scripts/probe_wuji_hand.py" "$@"
+    ;;
+  read-eeprom)
+    exec /usr/bin/python3 "$ROOT/scripts/read_stereo_eeprom.py" "$@"
+    ;;
+  lint)
+    exec bash "$ROOT/scripts/lint.sh" "$@"
+    ;;
+  *)
+    echo "unknown command: $cmd" >&2
+    usage >&2
+    exit 2
+    ;;
+esac

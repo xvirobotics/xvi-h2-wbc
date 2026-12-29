@@ -1,0 +1,23 @@
+# PICO body-tracking teleop manager (XVI_TELEOP_PYTHON) for H2 PC2 (x86_64, Intel i7, Ubuntu 22.04).
+# Python 3.10 matches the prebuilt x86_64 xrobotoolkit_sdk.cpython-310-x86_64-linux-gnu.so.
+#   conda env create -f scripts/requirements/teleop-conda-pc2-x86.yml
+name: h2_teleop
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch=2.13.0
+  - nomkl
+  - pinocchio
+  - casadi
+  - numpy>=1.26,<2.3
+  - scipy
+  - pip
+  - pip:
+      - pyzmq
+      - msgpack
+      - msgpack-numpy
+      - easydict
+      - loguru
+      - joblib
+      - tqdm

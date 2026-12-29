@@ -1,0 +1,90 @@
+# Tooling configuration for XVI H2 WBC Runtime (v1.0).
+# Style: black (line 100) + ruff E/F/I (line 115).
+# Vendored upstream directories are excluded to preserve upstream attribution (see docs/PROVENANCE.md).
+
+[project]
+name = "xvi-h2-wbc"
+version = "1.0"
+description = "Unified Whole-Body Control, Motion Replay, Dexterous Hands, and Holographic FPV Teleoperation for Unitree H2"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["runtime"]
+testpaths = ["runtime/xvi_teleop/tests"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+include = '\.pyi?$'
+force-exclude = '''
+/(
+    \.git
+  | \.venv
+  | __pycache__
+  | cpp
+  | runtime/h2wbc_teleop
+  | \.deps
+  | runtime/hands/build
+  | runtime/sidecar/xr
+)/
+'''
+
+[tool.ruff]
+line-length = 115
+target-version = "py310"
+extend-exclude = [
+    "cpp",
+    "runtime/h2wbc_teleop",
+    ".deps",
+    "runtime/hands/build",
+    "runtime/sidecar/xr",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"runtime/cli/h2ctl.py" = ["E402"]
+"runtime/cli/launch.py" = ["E402"]
+"runtime/hands/hand_backend.py" = ["E402"]
+"runtime/integration/input_entry.py" = ["E402"]
+"runtime/integration/one_command.py" = ["E402", "E741"]
+"runtime/planner/bridge.py" = ["E402"]
+"runtime/sidecar/input_entry.py" = ["E402"]
+"runtime/sidecar/one_command.py" = ["E402"]
+"tests/*.py" = ["E402"]
+"tests/check.py" = ["E402", "E741"]
+"runtime/integration/manager.py" = ["E402", "F811"]
+
+[tool.ruff.lint.isort]
+case-sensitive = false
+combine-as-imports = true
+force-sort-within-sections = true
+from-first = false
+single-line-exclusions = ["typing"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+known-first-party = ["h2wbc_teleop", "runtime", "xvi_teleop"]
+known-local-folder = [
+    "bounded_capture",
+    "engine",
+    "hand_adapter",
+    "hand_backend",
+    "hand_follow",
+    "kinematics",
+    "live_integration",
+    "manager",
+    "onnx_planner",
+    "pivot_ik",
+    "ref_bank",
+    "reference_packet",
+    "schedule",
+    "shadow_feedback",
+    "source_gate",
+    "stream",
+    "supervisor",
+    "worker",
+    "xrt_snapshot",
+]

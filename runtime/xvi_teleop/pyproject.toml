@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xvi-teleop"
+version = "1.0"
+description = "Plug-and-play holographic teleoperation stack for Unitree H2 (head, dual hands, RPS2 stereo, PICO Unity bridge, VIS workbench)"
+requires-python = ">=3.10"
+dependencies = [
+    "aiohttp>=3.9",
+    "numpy>=1.24",
+    "pyzmq>=25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black==26.10.1",
+    "pytest>=8.0",
+    "ruff==0.17.6",
+]
+
+[project.scripts]
+h2ctl = "xvi_teleop.cli.main:main"
+
+[tool.setuptools]
+packages = [
+    "xvi_teleop",
+    "xvi_teleop.adapters",
+    "xvi_teleop.cli",
+    "xvi_teleop.core",
+    "xvi_teleop.hands",
+    "xvi_teleop.head",
+    "xvi_teleop.unity",
+    "xvi_teleop.video",
+    "xvi_teleop.workbench",
+]
+
+[tool.setuptools.package-dir]
+xvi_teleop = "."
+
+[tool.setuptools.package-data]
+"xvi_teleop.hands" = ["assets/*.json"]
+"xvi_teleop.workbench" = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

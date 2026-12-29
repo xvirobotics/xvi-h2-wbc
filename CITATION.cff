@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "XVI H2 Whole-Body Control (WBC)"
+message: "If you use this software in your research or engineering work, please cite it as below."
+type: software
+version: "1.0"
+date-released: "2026-12-29"
+license-url: "https://github.com/the-shop/mitnc/blob/v1.1/LICENSE"
+repository-code: "https://github.com/xvirobotics/xvi-h2-wbc"
+url: "https://wbc.xvirobotics.com/"
+authors:
+  - name: "XVI Robotics"
+    email: "wrp@mail.nankai.edu.cn"
+keywords:
+  - humanoid-robotics
+  - whole-body-control
+  - unitree-h2
+  - teleoperation
+  - dexterous-hands
+  - tensorrt

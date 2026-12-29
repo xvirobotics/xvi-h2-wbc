@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a bug in the C++ controller, Python runtime, teleoperation stack, or scripts.
+labels: ["bug"]
+body:
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Hardware Safety Confirmation
+      options:
+        - label: If this occurred on physical hardware, the robot was on a safety harness and stopped safely.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Target Platform
+      options:
+        - Jetson AGX Thor (JetPack 7.1 / CUDA 13.0 / TensorRT)
+        - x86_64 Linux (ONNX Runtime CPU)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit / Release Version
+      placeholder: "e.g., v1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Command & Steps to Reproduce
+      placeholder: |
+        Exact `./h2wbc ...` command run and steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs / `./h2wbc check` Output
+      render: shell

@@ -1,0 +1,652 @@
+{
+  "schema": "xvi-h2-wbc-parity-inputs/v1",
+  "policy_arch": "h2_wbc_multi_encoder",
+  "checkpoint": "xvi-h2-wbc-v1",
+  "checkpoint_sha256": "262859403b0d36162dd668e3de3651ccab7f17cdff07a6985aada46726e32322",
+  "case_count": 24,
+  "model_dir": "models/h2_wbc",
+  "models": {
+    "h2_wbc.encoder_motion": {
+      "path": "models/h2_wbc/encoder_motion.onnx",
+      "sha256": "fd89889a6df03ed5dd1d2202cbe8992e0cfd51c34844b994fbfe46be4a11205d"
+    },
+    "h2_wbc.encoder_pose": {
+      "path": "models/h2_wbc/encoder_pose.onnx",
+      "sha256": "04cad4aa97f3590fa8ba65d44a63e023cfe47cefcc8d353c0c9e68840fa723e5"
+    },
+    "h2_wbc.decoder": {
+      "path": "models/h2_wbc/decoder.onnx",
+      "sha256": "e1625e97b1ffd187caa6d5aa2012561d92b702a99b62f32300bd8c4ecb75aad3"
+    }
+  },
+  "obs_math_golden": {
+    "path": "tests/fixtures/obs_math_golden.json",
+    "sha256": "f01e55c82b8c74275495f15748f251e99e410f92abdc242773844ca01a47867a"
+  },
+  "cases": [
+    {
+      "key": "h2_wbc_motion_00",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_00.goal.bin",
+        "sha256": "68f63eca00da1934015f217463d9d0b5f823d030c79cd6cbf2ae308c8e8cfad0",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_00.history.bin",
+        "sha256": "851515a863205345cb5a7493ca1b9d01cb094b59d78792e4aa00cd91c128c0d0",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_00.latent.bin",
+        "sha256": "7eb246d0fd44d9092f725c4aad7e2ec9c596685fa58b6e76ba5c2649dbd46fc9",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_00.action.bin",
+        "sha256": "3065c68a96ffc6939c0a2804880118be713de513903980dcb6b846a3be2b6f37",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_motion_01",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_01.goal.bin",
+        "sha256": "97906d965082f3858d7bf01c30860981b1d4ac8fba74700c437fa5a28dc3ac14",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_01.history.bin",
+        "sha256": "f0c891236c24b31c0fb204dd1caa7dbf3b485db047c1edce0ff25dc38e54b38a",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_01.latent.bin",
+        "sha256": "b1a8a095b118a7b1c70961b1b505e275478c1d9d68a65cfa5c6f04e46e539903",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_01.action.bin",
+        "sha256": "4c7f5262081b89ddb308c7a41791b8a28146b059ac1cbc9a82325081e75a802a",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_motion_02",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_02.goal.bin",
+        "sha256": "1be9b28056a4c4e9873c4e79a99f1ff0f95df06cf82b6f67662d65fdab370eae",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_02.history.bin",
+        "sha256": "3cfbf1c882bf81e129f214907ea7ac7d5b23193f395dc43cc327591f6677392b",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_02.latent.bin",
+        "sha256": "3ffd69ea3c7cdd8cd95174d835adb31881a1b48f115d3a60510f1ad2e67cd7fb",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_02.action.bin",
+        "sha256": "ce4fecb8e2d0bd80cff1238648cda27a76486bfbd8085844de3e3c9b05887518",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_motion_03",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_03.goal.bin",
+        "sha256": "54a79e2dcb166822209761fc74335ad11b450c585c4d35729b0ebc823299b3b8",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_03.history.bin",
+        "sha256": "7fb12a2f8b9732f7fb0a8169b5484aaf6bc2ef4a311b0f0bb085e5a503883107",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_03.latent.bin",
+        "sha256": "23ea9065efd333402eb1e44206fc92ac75b66536823495ad195ccba96aa5312a",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_03.action.bin",
+        "sha256": "af13459cfbd0b2d184ca86f4846c5cfa858fc737f58ab5895e0a96410961da88",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_motion_04",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_04.goal.bin",
+        "sha256": "2e8e52b72aff60ee0d26cd66026c12460761418fdf7ae9c6d8f15c1a18f34b73",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_04.history.bin",
+        "sha256": "8ca82ba10f67f9516793cd1f5297b3eefb9e9728559c9703ba29dbc72da6b2f2",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_04.latent.bin",
+        "sha256": "4afa1b44ef046e989097376ebc1e0ce0dfc85697063b6f7c84c7a6512d3fbf3f",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_04.action.bin",
+        "sha256": "85c306a4bedbbe0554d1a2c57190483aaba6be7c232bbf23ae889ab89c93317e",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_motion_05",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_05.goal.bin",
+        "sha256": "d49c8c5551e0a6525d601e1f47e5191465dfb49af1892768f0cc4f63f7fc9b3b",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_05.history.bin",
+        "sha256": "b1911ebc4328ed1875198fa99161d49871882aa18be9a688a883ed7420d1633a",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_05.latent.bin",
+        "sha256": "371a5e2cd0f1e26312c567eb76f834d421784080b7820a230f78110a2bd4493a",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_05.action.bin",
+        "sha256": "aad38b6e4a1305744091d703ebefa50e3f9378ba3c860df50045bbacde414162",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_motion_06",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_06.goal.bin",
+        "sha256": "c5688e90951b40137ea5265cca85e59a959e1125d056f88c27019991a4fd881d",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_06.history.bin",
+        "sha256": "aa6c1781204d75c4a489b3a4ce0c0fe91bf1f26c7cc495313116598640eb7dad",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_06.latent.bin",
+        "sha256": "1731d104eece1c82f41de77f91aaea7a4f1d4d30a7c8fd2180f715f104260986",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_06.action.bin",
+        "sha256": "82d25fe4117087f590fa6a293f69e120bad52143bb7d6fdfa91f7aeddcc35bd5",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_motion_07",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_07.goal.bin",
+        "sha256": "2fb7b99c687f4ea564fca0b88c223f65dc8f553c0f057ba3bdca762a908e5e74",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_07.history.bin",
+        "sha256": "3160e0d91d6630376b349475227f09f07e03d62fca872e7e3464a37a1adfc7ee",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_07.latent.bin",
+        "sha256": "62a1740d85de2752ab41b9ca0954aed6306c332c52a4eb020ab84a6befdfbdd3",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_07.action.bin",
+        "sha256": "abebc2b3ba1dcaec5bff160fd00c0c30d1a3c233a49239123f3ea7a2d79ec5d2",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_motion_08",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_08.goal.bin",
+        "sha256": "24b933e2bd8bda8ddd7cebb96ca2129299ed02012ee9c0d11bfabe4ba397f412",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_08.history.bin",
+        "sha256": "851515a863205345cb5a7493ca1b9d01cb094b59d78792e4aa00cd91c128c0d0",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_08.latent.bin",
+        "sha256": "f6b69d2ed22fb3dd52d70d40635daac35e9b39126b76aca10a775fc3207883a2",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_08.action.bin",
+        "sha256": "e014be8d237ae81a8eaee50e9f26dc7cfcd7e2cc6a02928f69e8f2866082b48e",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_motion_09",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_09.goal.bin",
+        "sha256": "273441a9ce948ecbe2c5e72716c61875e2321dc379d1310a0663796d642358b9",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_09.history.bin",
+        "sha256": "f0c891236c24b31c0fb204dd1caa7dbf3b485db047c1edce0ff25dc38e54b38a",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_09.latent.bin",
+        "sha256": "78bcab4d38f20dd3d97fbde8dd14e7a7f982085d4abaf3ed05d219e06d593909",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_09.action.bin",
+        "sha256": "bd9c647e4dd6892dc2726e68696e8dbf4a7bd6fdfe0a1839ce508735c4e31d95",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_motion_10",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_10.goal.bin",
+        "sha256": "6a71f266bb523547671c45ef5d12b00ae3a3654e9335cd6b18c7e5710d574f83",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_10.history.bin",
+        "sha256": "3cfbf1c882bf81e129f214907ea7ac7d5b23193f395dc43cc327591f6677392b",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_10.latent.bin",
+        "sha256": "d566bc53544ad471672b82b150a33d84830b25133a7a42a4c62f2d95847becf0",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_10.action.bin",
+        "sha256": "c206b69d7dff66a3904d7169906a34c706fa69239401c69f31e3451f6d460b39",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_motion_11",
+      "model_dir": "models/h2_wbc",
+      "mode": 0,
+      "goal_dim": 730,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_11.goal.bin",
+        "sha256": "26cc54d4cb44770723aa31ee05614fcbb62631e90046bc1c0c1ad7cbab6efffb",
+        "count": 730
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_11.history.bin",
+        "sha256": "7fb12a2f8b9732f7fb0a8169b5484aaf6bc2ef4a311b0f0bb085e5a503883107",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_11.latent.bin",
+        "sha256": "a63318d9925a78d192053c338319c8782ec9aaaccd7eecdacf01ab4272e42745",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_motion_11.action.bin",
+        "sha256": "0d10aef8e68b1a9d2c2045b1ca7ea7387659b84b646b05f353ccc25f755db2c7",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_00",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_00.goal.bin",
+        "sha256": "4104ee2875e6bb692d68c792e4971f03fcfc6d2d1121c1f0980680c8356de6cb",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_00.history.bin",
+        "sha256": "851515a863205345cb5a7493ca1b9d01cb094b59d78792e4aa00cd91c128c0d0",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_00.latent.bin",
+        "sha256": "402dd9b89e73167220f3b590c1f0b9eaec27112b4e4c8c005c41f79d534e5654",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_00.action.bin",
+        "sha256": "89aba05a7c99bd28be96e1eceb82b28922c75336e396a3df0065644ed4514d63",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_01",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_01.goal.bin",
+        "sha256": "75dc1a744ae026c438068ea422f6c7558a6030c998b4a9548f75eca7846dba87",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_01.history.bin",
+        "sha256": "f0c891236c24b31c0fb204dd1caa7dbf3b485db047c1edce0ff25dc38e54b38a",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_01.latent.bin",
+        "sha256": "70428b7ffca9a8271ebbc358d161a994729844229b9364c0bd0a9bca8fb67076",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_01.action.bin",
+        "sha256": "18f6e908cd721ef0835f9aae34232489ac325d2baf669314e273d3e564261081",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_02",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_02.goal.bin",
+        "sha256": "61ca678fb1260156385ddf9b533e3dc35d6cb109cc03a1a8acb0bbbf4222d1ea",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_02.history.bin",
+        "sha256": "3cfbf1c882bf81e129f214907ea7ac7d5b23193f395dc43cc327591f6677392b",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_02.latent.bin",
+        "sha256": "9d0615216001396758f5b1c48f45cd1faccba23f8e355d0d5ee30da2e22890be",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_02.action.bin",
+        "sha256": "d994531f5fa997fec8188dbf3681dfa1b54753ed1abe003b20ed891152041d32",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_03",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_03.goal.bin",
+        "sha256": "4b34dacd742589c3d7f554dd29d1120d4c03fcd8d69597857b88c5fe5faa6112",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_03.history.bin",
+        "sha256": "7fb12a2f8b9732f7fb0a8169b5484aaf6bc2ef4a311b0f0bb085e5a503883107",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_03.latent.bin",
+        "sha256": "58f5b761e17723ddf4532590edf5f8590bc719d2fdd8bb715bf48b9ee8d1b14e",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_03.action.bin",
+        "sha256": "af46e3c269739338d75d0f4a3e54876d07e51324e62f0ea35820668c4b3111f1",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_04",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_04.goal.bin",
+        "sha256": "497ad33f679ee4d4f87679c61974f796bb9b251a7225fd1f33ac48ee66b6d9b3",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_04.history.bin",
+        "sha256": "8ca82ba10f67f9516793cd1f5297b3eefb9e9728559c9703ba29dbc72da6b2f2",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_04.latent.bin",
+        "sha256": "f444375b75e3951964dba3a01d95d6df75f11a6cb5422f9c1c92d88f303e77c7",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_04.action.bin",
+        "sha256": "224af589ad708e16a706e3c4c6b639056a1656d42cea2e53e2dc251c9736f7fb",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_05",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_05.goal.bin",
+        "sha256": "9e2e252b94ab66ce75a6f79b7ac58e5d281c798532bcea5754748c1001a2510a",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_05.history.bin",
+        "sha256": "b1911ebc4328ed1875198fa99161d49871882aa18be9a688a883ed7420d1633a",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_05.latent.bin",
+        "sha256": "0c6a3ddb386ad63f5e3b20c40930372665cfc6426418feeef564240340baf9cf",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_05.action.bin",
+        "sha256": "96ea4ac1468cf42d0346d19431d353fcb811df8ab21730b8ea76a0ab90c7703e",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_06",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_06.goal.bin",
+        "sha256": "92de7514c39511623edc2e348a7a50030a64d919fd81338d7ee126c657671078",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_06.history.bin",
+        "sha256": "aa6c1781204d75c4a489b3a4ce0c0fe91bf1f26c7cc495313116598640eb7dad",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_06.latent.bin",
+        "sha256": "dae9ba28e8dbe1048957b51be56db817da4ba1419dfb8de19ea6a0627edac36f",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_06.action.bin",
+        "sha256": "7206cd27d1f7511af2c9b0e59b8e9f833e1c26051db7d11eccea9541de12cd66",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_07",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_07.goal.bin",
+        "sha256": "2f191de29c935700e3c6de2e955e47341a9ce06b15dca2a9dcbc1a89a8ed63cb",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_07.history.bin",
+        "sha256": "3160e0d91d6630376b349475227f09f07e03d62fca872e7e3464a37a1adfc7ee",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_07.latent.bin",
+        "sha256": "44636f3d9f3a3eb6ea5feb22570380f3a118e5a7ae8d7e60a5befafade9de225",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_07.action.bin",
+        "sha256": "ee3f9086d8a79583268c4c636e97a68fc6e73eb21bbe07ef274c0106ef66ab79",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_08",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_08.goal.bin",
+        "sha256": "bd721197c5490fe93aefd6e0fc45254bb082d0338187eabce9951ff483c39d41",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_08.history.bin",
+        "sha256": "851515a863205345cb5a7493ca1b9d01cb094b59d78792e4aa00cd91c128c0d0",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_08.latent.bin",
+        "sha256": "787966bda8d380e652a34a3765603ca27f264f46e92bd54906cb39bb23930b72",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_08.action.bin",
+        "sha256": "6a18ec26a8003c87b5ee94d2eb445230e57c8eba319830072826a0c35a399f0b",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_09",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_09.goal.bin",
+        "sha256": "4681dde4ec8f5167a74a18de08d0c0ac1a396f6aec1773f23f41f57c5edd9f28",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_09.history.bin",
+        "sha256": "f0c891236c24b31c0fb204dd1caa7dbf3b485db047c1edce0ff25dc38e54b38a",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_09.latent.bin",
+        "sha256": "a377b916dd46b72551902c2ab0cb62e84ad70fd3e75f7e68a4e1b469ed8a6ec2",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_09.action.bin",
+        "sha256": "5c7f2d3d8a1f530fa47b7e305381ece02ec92e7aefab9328b2b73ffce949374a",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_10",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_10.goal.bin",
+        "sha256": "26f6d2467603e381c234ea32b8b122635394557bbac9a898f4c0e269b4b932b1",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_10.history.bin",
+        "sha256": "3cfbf1c882bf81e129f214907ea7ac7d5b23193f395dc43cc327591f6677392b",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_10.latent.bin",
+        "sha256": "4f6c867e2ecab8a0a97b3903fa5743549e61b289dfdd32affa73c0671ab94637",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_10.action.bin",
+        "sha256": "83e3dee8af25c5b9874e01ff7f22046823f0493a27292f43053a08ef7a268e87",
+        "count": 29
+      }
+    },
+    {
+      "key": "h2_wbc_pose_11",
+      "model_dir": "models/h2_wbc",
+      "mode": 2,
+      "goal_dim": 840,
+      "goal": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_11.goal.bin",
+        "sha256": "b38508298ed57b5ecc59317934ba570eccbd640a8085060ee676b13d280625d2",
+        "count": 840
+      },
+      "history": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_11.history.bin",
+        "sha256": "7fb12a2f8b9732f7fb0a8169b5484aaf6bc2ef4a311b0f0bb085e5a503883107",
+        "count": 990
+      },
+      "latent": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_11.latent.bin",
+        "sha256": "2c0de26999019092fcb3cc559374b5946228f89f79e7bfc924220cc62a8dd2b4",
+        "count": 220
+      },
+      "action": {
+        "path": "tests/fixtures/bins/h2_wbc_pose_11.action.bin",
+        "sha256": "53ef376905ba95d8e57929fe48034df04466ba9f96dfa1849c212b71b2947002",
+        "count": 29
+      }
+    }
+  ]
+}

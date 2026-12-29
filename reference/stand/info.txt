@@ -1,0 +1,7 @@
+Motion Information: stand
+==================================================
+
+joint_pos: (50, 31)
+joint_vel: (50, 31)
+body_pos: (50, 1, 3)
+body_quat: (50, 1, 4)

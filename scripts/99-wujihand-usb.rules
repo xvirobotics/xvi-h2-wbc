@@ -1,0 +1,2 @@
+# Wuji Hand 2 USB device permissions (VID 0483, PID 2000)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="2000", MODE="0666"

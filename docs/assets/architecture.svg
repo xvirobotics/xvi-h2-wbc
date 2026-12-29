@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 630" width="1160" height="630">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+      .subtitle { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #59636e; }
+      .col-hdr { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; fill: #59636e; }
+      .card-title { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+      .card-sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #59636e; }
+      .mono { font: 600 10.2px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0969da; }
+      .mono-dark { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1f2328; }
+      .mono-red { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #cf222e; }
+      .mono-green { font: 600 10.2px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1a7f37; }
+      .mono-purple { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8250df; }
+      .badge-txt { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }
+      .arrow-lbl { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #59636e; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8250df"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#cf222e"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#59636e"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" x="0" y="0" width="1160" height="630" rx="10"/>
+  <rect x="0.75" y="0.75" width="1158.5" height="628.5" rx="10" fill="none" stroke="#d1d9e0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text class="title" x="32" y="40">XVI H2 Whole-Body Control — System Architecture</text>
+  <text class="subtitle" x="32" y="60">Unified C++20 TensorRT / ORT Runtime · Motion Replay · PICO Whole-Body Teleop · Wuji Hand 2 · Holographic Stereo FPV</text>
+
+  <!-- Column Headers -->
+  <text class="col-hdr" x="32" y="92">1. Operator &amp; Inputs</text>
+  <text class="col-hdr" x="336" y="92">2. Onboard Compute — Jetson AGX Thor (or x86_64 ORT)</text>
+  <text class="col-hdr" x="858" y="92">3. Unitree H2 Hardware</text>
+
+  <!-- ================= LEFT COLUMN ================= -->
+  <!-- Card L1: PICO Headset -->
+  <rect x="32" y="106" width="256" height="148" rx="8" fill="#f5f0ff" stroke="#c297ff" stroke-width="1.5"/>
+  <rect x="44" y="118" width="66" height="20" rx="4" fill="#8250df"/>
+  <text class="badge-txt" x="77" y="132" text-anchor="middle">TELEOP</text>
+  <text class="card-title" x="120" y="133">PICO Headset &amp; Trackers</text>
+  <text class="card-sub" x="44" y="158">• Full-body SMPL + controllers + bare hands</text>
+  <text class="card-sub" x="44" y="176">• XRoboToolkit PC Service v1.0.0</text>
+  <text class="card-sub" x="44" y="194">• MechaPico ≥ 0.4.4 stereo/mono FPV app</text>
+  <text class="mono-purple" x="44" y="216">realpilot.stereo/3 (26706 LAN; 26800 local)</text>
+  <text class="mono-purple" x="44" y="234">XR Bus IPC: /tmp/xvi-teleop-xr.ipc</text>
+
+  <!-- Card L2: Reference Motion Library -->
+  <rect x="32" y="274" width="256" height="114" rx="8" fill="#f0f7ff" stroke="#80ccff" stroke-width="1.5"/>
+  <rect x="44" y="286" width="60" height="20" rx="4" fill="#0969da"/>
+  <text class="badge-txt" x="74" y="300" text-anchor="middle">REPLAY</text>
+  <text class="card-title" x="114" y="301">Reference Motion Bank</text>
+  <text class="card-sub" x="44" y="326">• 3 reference clips (27.26 s @ 50 Hz)</text>
+  <text class="card-sub" x="44" y="344">• squat · lunge · dance (+ custom CSV)</text>
+  <text class="mono" x="44" y="368">reference/&lt;clip&gt;/*.csv (31 DoF)</text>
+
+  <!-- Card L3: Safety E-Stop -->
+  <rect x="32" y="408" width="256" height="184" rx="8" fill="#fff5f5" stroke="#ff8182" stroke-width="1.5"/>
+  <rect x="44" y="420" width="68" height="20" rx="4" fill="#cf222e"/>
+  <text class="badge-txt" x="78" y="434" text-anchor="middle">SAFETY</text>
+  <text class="card-title" x="122" y="435">Universal E-Stop Layer</text>
+  <text class="card-sub" x="44" y="460">• Unitree Gamepad Select (all modes)</text>
+  <text class="card-sub" x="44" y="478">• Terminal O / Ctrl-C / SIGTERM / SIGHUP</text>
+  <text class="card-sub" x="44" y="496">• PICO A+B+X+Y chord (single X ignored)</text>
+  <text class="card-sub" x="44" y="514">• Frozen PICO body-pose guard (POSE)</text>
+  <text class="card-sub" x="44" y="532">• Single-owner Wuji hand session lock</text>
+  <text class="mono-red" x="44" y="556">→ Passive damping (kp=0, kd=8)</text>
+  <text class="mono-red" x="44" y="574">→ SIGTERM-only 30 s hand teardown</text>
+
+  <!-- ================= CENTER COLUMN: ONBOARD COMPUTE ================= -->
+  <rect x="336" y="106" width="474" height="486" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.75"/>
+
+  <!-- Unified CLI Banner -->
+  <rect x="352" y="120" width="442" height="44" rx="7" fill="#1f2328"/>
+  <text x="368" y="140" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#58a6ff">./h2wbc</text>
+  <text x="438" y="140" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Unified CLI &amp; Preflight Gate (configs/manifest.json)</text>
+  <text x="366" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" fill="#8b949e">replay · teleop {body,hands,holo,wuji} · holo {up,down,rec} · prepare · check · eval</text>
+
+  <!-- Python Runtime Group -->
+  <rect x="352" y="178" width="442" height="174" rx="8" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+  <text class="card-title" x="366" y="199">Python Runtime (runtime/)</text>
+  <text class="mono" x="676" y="199">Python 3.12</text>
+
+  <!-- Sub-box P1: Planner + Manager -->
+  <rect x="366" y="210" width="204" height="128" rx="6" fill="#f0f7ff" stroke="#a6d4ff" stroke-width="1.2"/>
+  <text class="card-title" x="376" y="229" font-size="12.5">Teleop &amp; GPU Planner</text>
+  <text class="card-sub" x="376" y="247">• TensorRT FP16 / ORT planner</text>
+  <text class="card-sub" x="376" y="263">• PLANNER ↔ REPLAY &amp; 2 s POSE</text>
+  <text class="card-sub" x="376" y="279">• ABXY yaw+pitch head zeroing</text>
+  <text class="card-sub" x="376" y="295">• Bare-hand 2 s hold &amp; re-arm</text>
+  <text class="mono" x="376" y="315">runtime/{planner,sidecar,</text>
+  <text class="mono" x="376" y="328">integration,h2wbc_teleop}/</text>
+
+  <!-- Sub-box P2: Holo + Hand Service -->
+  <rect x="580" y="210" width="202" height="128" rx="6" fill="#f5f0ff" stroke="#d2b6ff" stroke-width="1.2"/>
+  <text class="card-title" x="590" y="229" font-size="12.5">Holo FPV &amp; Hand Stack</text>
+  <text class="card-sub" x="590" y="247">• Dual-camera NVENC stream</text>
+  <text class="card-sub" x="590" y="263">• EEPROM optical calibration</text>
+  <text class="card-sub" x="590" y="279">• External IPC neck head-follow</text>
+  <text class="card-sub" x="590" y="295">• Wuji 2 grasp &amp; IK workers</text>
+  <text class="mono-purple" x="590" y="315">runtime/{xvi_teleop,hands}/</text>
+  <text class="mono-purple" x="590" y="328">scripts/holo_{up,down,rec}.sh</text>
+
+  <!-- C++20 Controller Group -->
+  <rect x="352" y="370" width="442" height="206" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.75"/>
+  <rect x="366" y="382" width="60" height="20" rx="4" fill="#1a7f37"/>
+  <text class="badge-txt" x="396" y="396" text-anchor="middle">50 Hz</text>
+  <text class="card-title" x="434" y="397">C++20 Real-Time WBC Controller (cpp/)</text>
+  <text class="mono-green" x="698" y="397">TRT / ORT</text>
+
+  <!-- Sub-box C1: Multi-Encoder Policy -->
+  <rect x="366" y="412" width="204" height="106" rx="6" fill="#edfdf2" stroke="#82e59e" stroke-width="1.2"/>
+  <text class="card-title" x="376" y="431" font-size="12.5">Multi-Encoder WBC Policy</text>
+  <text class="card-sub" x="376" y="449">• models/h2_wbc/ (TRT FP16)</text>
+  <text class="card-sub" x="376" y="465">• 24-case parity gate (&lt; 2e-4)</text>
+  <text class="card-sub" x="376" y="481">• -fno-finite-math-only NaN guard</text>
+  <text class="mono-green" x="376" y="502">h2_deploy_onnx_ref</text>
+
+  <!-- Sub-box C2: Thermal & Fault Protection -->
+  <rect x="580" y="412" width="202" height="106" rx="6" fill="#fff8eb" stroke="#f0c36d" stroke-width="1.2"/>
+  <text class="card-title" x="590" y="431" font-size="12.5">Safety &amp; Telemetry</text>
+  <text class="card-sub" x="590" y="449">• 0.08 rad ankle roll error clamp</text>
+  <text class="card-sub" x="590" y="465">• 35 rad/s joint velocity cutoff</text>
+  <text class="card-sub" x="590" y="481">• 31-joint audio alerts (90/85 °C)</text>
+  <text class="card-sub" x="590" y="497">• ErrorMonitor + H/F temp query</text>
+
+  <!-- Bottom strip inside C++: Logger & Eval -->
+  <rect x="366" y="528" width="416" height="36" rx="6" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+  <text x="376" y="550" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9.8" fill="#59636e"><tspan font-weight="700" fill="#1f2328">State Logger:</tspan> CSV (<tspan class="mono-dark">logs/</tspan>) → <tspan class="mono">./h2wbc eval</tspan> (completion, MAE, stumble, torque, temp)</text>
+
+  <!-- ================= RIGHT COLUMN: HARDWARE ================= -->
+  <!-- Card R1: Head Stereo Camera -->
+  <rect x="858" y="106" width="270" height="134" rx="8" fill="#f5f0ff" stroke="#c297ff" stroke-width="1.5"/>
+  <rect x="870" y="118" width="68" height="20" rx="4" fill="#8250df"/>
+  <text class="badge-txt" x="904" y="132" text-anchor="middle">VISION</text>
+  <text class="card-title" x="948" y="133">Head Stereo Camera</text>
+  <text class="card-sub" x="870" y="158">• SENSING Astra S56C (GMSL2)</text>
+  <text class="card-sub" x="870" y="176">• 2560×1984/eye + EEPROM intrinsics</text>
+  <text class="card-sub" x="870" y="194">• Unitree JetPack 7.1 factory driver</text>
+  <text class="mono-purple" x="870" y="218">/dev/video0,1 · nvargus-daemon</text>
+
+  <!-- Card R2: Wuji Hand 2 -->
+  <rect x="858" y="260" width="270" height="142" rx="8" fill="#fff8eb" stroke="#f0c36d" stroke-width="1.5"/>
+  <rect x="870" y="272" width="66" height="20" rx="4" fill="#bc4c00"/>
+  <text class="badge-txt" x="903" y="286" text-anchor="middle">HANDS</text>
+  <text class="card-title" x="946" y="287">Wuji Hand 2 (L &amp; R)</text>
+  <text class="card-sub" x="870" y="312">• 20 DoF/hand dexterous control</text>
+  <text class="card-sub" x="870" y="330">• wuji-sdk==2026.11.9 (PyPI SHA-256)</text>
+  <text class="card-sub" x="870" y="348">• Firmware 3.0.0–3.3.0, Warn/Err split</text>
+  <text class="mono-dark" x="870" y="372">Ethernet UDP: 192.168.124.110 / .111</text>
+  <text class="mono-dark" x="870" y="388">Lock: /tmp/xvi-h2-wbc-wuji-&lt;user&gt;.lock</text>
+
+  <!-- Card R3: Unitree H2 Body -->
+  <rect x="858" y="422" width="270" height="170" rx="8" fill="#edfdf2" stroke="#4ac26b" stroke-width="1.75"/>
+  <rect x="870" y="434" width="62" height="20" rx="4" fill="#1a7f37"/>
+  <text class="badge-txt" x="901" y="448" text-anchor="middle">ROBOT</text>
+  <text class="card-title" x="942" y="449">Unitree H2 (31 DoF)</text>
+  <text class="card-sub" x="870" y="474">• 12 Legs · 3 Waist · 2 Neck · 14 Arms</text>
+  <text class="card-sub" x="870" y="492">• LowCmd / LowState + IMU + Temps</text>
+  <text class="card-sub" x="870" y="510">• Onboard Speaker (AudioClient TTS)</text>
+  <text class="card-sub" x="870" y="528">• unitree_sdk2 @ 74e915b6 submodule</text>
+  <text class="mono-green" x="870" y="554">Unitree DDS: 192.168.123.x</text>
+  <text class="mono-green" x="870" y="572">50 Hz closed-loop PD + torque targets</text>
+
+  <!-- ================= ARROWS ================= -->
+  <!-- PICO -> Python Runtime (bidirectional: tracking in, FPV out) -->
+  <line x1="288" y1="195" x2="350" y2="195" stroke="#8250df" stroke-width="2" marker-end="url(#arr-purple)" marker-start="url(#arr-purple)"/>
+  <text class="arrow-lbl" x="319" y="187" text-anchor="middle">XR/FPV</text>
+
+  <!-- Reference Motion Bank -> C++ Controller -->
+  <path d="M 288 330 L 314 330 L 314 452 L 350 452" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text class="arrow-lbl" x="319" y="322" text-anchor="middle">CSV</text>
+
+  <!-- Safety -> C++ Controller -->
+  <line x1="288" y1="500" x2="350" y2="500" stroke="#cf222e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text class="arrow-lbl" x="319" y="492" text-anchor="middle" fill="#cf222e">E-Stop</text>
+
+  <!-- Python Runtime -> C++ Controller (ZMQ pose/planner) -->
+  <line x1="452" y1="352" x2="452" y2="368" stroke="#0969da" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text class="arrow-lbl" x="462" y="364" text-anchor="start">ZMQ pose / planner</text>
+
+  <!-- Holo -> C++ Controller (IPC head follow) -->
+  <line x1="654" y1="352" x2="654" y2="368" stroke="#8250df" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <text class="arrow-lbl" x="664" y="364" text-anchor="start">IPC neck cmd</text>
+
+  <!-- Camera -> Holo FPV -->
+  <path d="M 856 176 L 826 176 L 826 244 L 784 244" fill="none" stroke="#8250df" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <text class="arrow-lbl" x="833" y="168" text-anchor="middle">CSI</text>
+
+  <!-- Hand Stack <-> Wuji Hand 2 -->
+  <line x1="784" y1="316" x2="856" y2="316" stroke="#bc4c00" stroke-width="2" marker-end="url(#arr-gray)" marker-start="url(#arr-gray)"/>
+  <text class="arrow-lbl" x="824" y="308" text-anchor="middle">UDP</text>
+
+  <!-- C++ Controller <-> Unitree H2 Body -->
+  <line x1="794" y1="496" x2="856" y2="496" stroke="#1a7f37" stroke-width="2.2" marker-end="url(#arr-green)" marker-start="url(#arr-green)"/>
+  <text class="arrow-lbl" x="826" y="488" text-anchor="middle">DDS</text>
+</svg>

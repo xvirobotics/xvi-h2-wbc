@@ -1,0 +1,24 @@
+# pip install pre-commit && pre-commit install
+# Versions match scripts/requirements/dev.txt; ./h2wbc lint runs the same checks without pre-commit.
+exclude: ^(cpp|runtime/h2wbc_teleop|runtime/hands/build|runtime/sidecar/xr)/
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+  - repo: https://github.com/psf/black-pre-commit-mirror
+    rev: 26.10.1
+    hooks:
+      - id: black
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: end-of-file-fixer
+        types: [python]
+      - id: trailing-whitespace
+        types: [python]
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+        exclude: ^(docs/assets/.*\.webp|runtime/planner/assets/h2_description/meshes/.*\.stl)$

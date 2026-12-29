@@ -1,0 +1,107 @@
+{
+  "schema": "xvi.teleop-config/1",
+  "robot_profile": "h2-wbc-hands-only",
+  "state_dir": "",
+  "controller_zmq_endpoint": "tcp://127.0.0.1:5557",
+  "controller_zmq_topic": "h2_debug",
+  "head": {
+    "enabled": false,
+    "udp_host": "127.0.0.1",
+    "udp_port": 5588,
+    "pitch_limits_deg": [
+      -10.0,
+      10.0
+    ],
+    "yaw_limits_deg": [
+      -10.0,
+      10.0
+    ],
+    "max_speed_rad_s": 1.2,
+    "max_accel_rad_s2": 5.0,
+    "watchdog_ms": 150,
+    "send_hz": 50.0,
+    "motion_profile": "human-follow-v1",
+    "pitch_sign": 1.0,
+    "yaw_sign": 1.0,
+    "prefer_body_relative": true
+  },
+  "hands": {
+    "enabled": false,
+    "profile": "general_70_100",
+    "max_speed_rad_s": 3.0,
+    "stale_timeout_ms": 250,
+    "publish_hz": 50.0,
+    "left": {
+      "enabled": false,
+      "serial": "",
+      "device": "",
+      "bounds_path": ""
+    },
+    "right": {
+      "enabled": false,
+      "serial": "",
+      "device": "",
+      "bounds_path": ""
+    },
+    "torque_fraction": 0.85
+  },
+  "video": {
+    "enabled": false,
+    "bind_host": "0.0.0.0",
+    "control_port": 26706,
+    "eye_width": 2560,
+    "eye_height": 1984,
+    "fps": 30,
+    "bitrate": 22000000,
+    "codec": "hevc",
+    "raw_preview": false,
+    "horizontal_fov_deg": 106.0,
+    "allow_subnets": [
+      "127.0.0.0/8",
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16"
+    ],
+    "max_skew_ns": 50000000,
+    "max_age_ns": 250000000,
+    "calibration_id": "h2-stereo-106deg",
+    "calibration_profile": "~/.config/xvi-teleop/optics-h2-stereo.json",
+    "calibration_verified": false,
+    "exposure_sync_verified": false,
+    "source_kind": "argus_shm",
+    "pixel_format": "I420",
+    "left_shm_path": "/tmp/h2camL",
+    "right_shm_path": "/tmp/h2camR",
+    "encode_only_when_connected": true,
+    "remap_threads": 3,
+    "socket_tos": 32
+  },
+  "unity": {
+    "enabled": false,
+    "bind_host": "127.0.0.1",
+    "port": 26800,
+    "publish_hz": 25.0,
+    "allow_subnets": [
+      "127.0.0.0/8",
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16"
+    ],
+    "auth_token": ""
+  },
+  "workbench": {
+    "enabled": true,
+    "bind_host": "127.0.0.1",
+    "port": 26880,
+    "snapshot_dir": "",
+    "head_preview_url": "",
+    "wrist_pair_url": ""
+  },
+  "xr_bus": {
+    "endpoint": "ipc:///tmp/xvi-teleop-xr.ipc",
+    "publish_hz": 100.0,
+    "headset_stale_ms": 150,
+    "controller_stale_ms": 150,
+    "body_stale_ms": 200
+  }
+}

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XVI Robotics — H2 Holographic Teleop Workbench</title>
+<style>
+  :root {
+    --bg: #101820;
+    --panel: #16212c;
+    --panel-alt: #1b2836;
+    --border: #263747;
+    --text: #eaf1f7;
+    --muted: #8ea4b8;
+    --azure: #00a3e0;
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, #101820 0%, #142230 100%);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .brand-mark {
+    width: 12px;
+    height: 28px;
+    background: var(--azure);
+    border-radius: 3px;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 12px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+  }
+  .pill.ok { border-color: rgba(16,185,129,.45); color: var(--ok); background: rgba(16,185,129,.1); }
+  .pill.warn { border-color: rgba(245,158,11,.5); color: var(--warn); background: rgba(245,158,11,.12); }
+  .pill.danger { border-color: rgba(239,68,68,.65); color: var(--danger); background: rgba(239,68,68,.16); font-weight: 700; }
+  .pill.azure { border-color: rgba(0,163,224,.5); color: var(--azure); background: rgba(0,163,224,.12); }
+
+  main {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 18px 22px 36px;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 1080px) {
+    main { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cam-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .cam-tile {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #0b1117;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cam-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  .cam-placeholder {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #556b80;
+    text-align: center;
+  }
+  .cam-label {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(16,24,32,.82);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text);
+  }
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 8px;
+    background: var(--panel-alt);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .kv span:first-child { color: var(--muted); }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .head-layout {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .crosshair {
+    width: 144px;
+    height: 144px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: radial-gradient(circle at center, #142230 0%, #0c131a 100%);
+    position: relative;
+  }
+  .crosshair::before, .crosshair::after {
+    content: "";
+    position: absolute;
+    background: rgba(142,164,184,.2);
+  }
+  .crosshair::before { left: 50%; top: 8px; bottom: 8px; width: 1px; }
+  .crosshair::after { top: 50%; left: 8px; right: 8px; height: 1px; }
+  .dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    top: 50%;
+  }
+  .dot.cmd { background: var(--azure); box-shadow: 0 0 10px var(--azure); }
+  .dot.meas { border: 2px solid var(--ok); background: transparent; width: 16px; height: 16px; }
+
+  .bar-row { margin: 6px 0; }
+  .bar-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .bar-track { height: 7px; border-radius: 4px; background: #0c131a; overflow: hidden; margin-top: 3px; }
+  .bar-fill { height: 100%; background: var(--azure); width: 0%; transition: width 0.08s linear; }
+
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--panel-alt);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    transition: border-color .15s, background .15s;
+  }
+  button:hover { border-color: var(--azure); background: rgba(0,163,224,.12); }
+  button.primary { border-color: var(--azure); background: rgba(0,163,224,.18); color: #dff6ff; }
+  .toast {
+    margin-top: 8px;
+    min-height: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--azure);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-mark"></div>
+    <div>
+      <div>XVI ROBOTICS &middot; H2 HOLOGRAPHIC TELEOP</div>
+      <div class="brand-sub">SINGLE-WRITER RT/LOWCMD &middot; XVITELEOP WORKBENCH v1.0</div>
+    </div>
+  </div>
+  <div class="pill-row">
+    <span id="ws-pill" class="pill warn">WS: CONNECTING</span>
+    <span id="safety-pill" class="pill ok">SAFETY: NOMINAL</span>
+    <span id="policy-pill" class="pill azure">POLICY: --</span>
+  </div>
+</header>
+
+<main>
+  <div class="stack">
+    <section class="card">
+      <h2>
+        <span>4-Camera Live Feeds</span>
+        <span id="holo-summary" class="pill">STEREO: IDLE</span>
+      </h2>
+      <div class="cam-grid">
+        <div class="cam-tile" data-cam="head_left"><span class="cam-label">HEAD LEFT (STEREO)</span><img alt="head left"><div class="cam-placeholder">NO FEED</div></div>
+        <div class="cam-tile" data-cam="head_right"><span class="cam-label">HEAD RIGHT (STEREO)</span><img alt="head right"><div class="cam-placeholder">NO FEED</div></div>
+        <div class="cam-tile" data-cam="wrist_left"><span class="cam-label">WRIST LEFT (V4L2)</span><img alt="wrist left"><div class="cam-placeholder">NO FEED</div></div>
+        <div class="cam-tile" data-cam="wrist_right"><span class="cam-label">WRIST RIGHT (V4L2)</span><img alt="wrist right"><div class="cam-placeholder">NO FEED</div></div>
+      </div>
+      <div class="kv-grid" style="margin-top:12px;">
+        <div class="kv"><span>Protocol</span><span id="holo-proto">--</span></div>
+        <div class="kv"><span>Codec / FPS</span><span id="holo-codec">--</span></div>
+        <div class="kv"><span>Frames / Expired</span><span id="holo-frames">0 / 0</span></div>
+        <div class="kv"><span>Eye Skew (ms)</span><span id="holo-skew">--</span></div>
+        <div class="kv"><span>Calibration Verified</span><span id="holo-cal">false</span></div>
+        <div class="kv"><span>Exposure Sync</span><span id="holo-sync">false</span></div>
+      </div>
+      <div class="controls">
+        <button id="btn-snapshot">Export Diagnostic Snapshot</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Whole-Body Controller &amp; Shared XR Ingress</span>
+        <span id="body-pill" class="pill">BODY: IDLE</span>
+      </h2>
+      <div class="kv-grid">
+        <div class="kv"><span>WBC Mode</span><span id="body-mode">--</span></div>
+        <div class="kv"><span>Armed / Play</span><span id="body-flags">--</span></div>
+        <div class="kv"><span>Control Loop (Hz)</span><span id="body-hz">0.0</span></div>
+        <div class="kv"><span>Writer Lock</span><span id="safety-lock">--</span></div>
+        <div class="kv"><span>XR Headset Fresh</span><span id="xr-headset">--</span></div>
+        <div class="kv"><span>XR Controller Fresh</span><span id="xr-ctrl">--</span></div>
+        <div class="kv"><span>XR Body Fresh</span><span id="xr-body">--</span></div>
+        <div class="kv"><span>State Sequence</span><span id="state-seq">0</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="card">
+      <h2>
+        <span>2-DOF Neck Channel (C++20 External IPC)</span>
+        <span id="head-pill" class="pill">IDLE</span>
+      </h2>
+      <div class="head-layout">
+        <div class="crosshair">
+          <div id="head-meas-dot" class="dot meas" title="Measured"></div>
+          <div id="head-cmd-dot" class="dot cmd" title="Commanded"></div>
+        </div>
+        <div class="kv-grid" style="grid-template-columns:1fr;">
+          <div class="kv"><span>Source Mode</span><span id="head-src">--</span></div>
+          <div class="kv"><span>Pitch Cmd / Meas (deg)</span><span id="head-pitch">0.0 / 0.0</span></div>
+          <div class="kv"><span>Yaw Cmd / Meas (deg)</span><span id="head-yaw">0.0 / 0.0</span></div>
+          <div class="kv"><span>Watchdog Trips / Age</span><span id="head-wd">0 / 0 ms</span></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="primary" onclick="sendRpc('neck_recenter', {})">Recenter Neck (0, 0)</button>
+        <button onclick="sendRpc('neck_hold', {})">Hold Neck</button>
+        <button onclick="sendRpc('neck_resume', {})">Resume Tracking</button>
+      </div>
+      <div id="rpc-toast" class="toast"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Independent Dual Wuji2 Hands</span>
+        <span id="hands-pill" class="pill">PROFILE: --</span>
+      </h2>
+      <div class="kv-grid">
+        <div class="kv"><span>Left Hand</span><span id="hand-left-status">--</span></div>
+        <div class="kv"><span>Right Hand</span><span id="hand-right-status">--</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>LEFT CLOSURE (T / G)</span><span id="hand-left-vals">0%</span></div>
+        <div class="bar-track"><div id="hand-left-bar" class="bar-fill"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>RIGHT CLOSURE (T / G)</span><span id="hand-right-vals">0%</span></div>
+        <div class="bar-track"><div id="hand-right-bar" class="bar-fill"></div></div>
+      </div>
+      <div class="controls">
+        <button class="primary" onclick="sendRpc('set_hand_profile', {profile:'general_70_100'})">Profile: General 70-100%</button>
+        <button onclick="sendRpc('set_hand_profile', {profile:'nominal'})">Profile: Nominal</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const radToDeg = (r) => (r * 180 / Math.PI).toFixed(1);
+
+function setPill(el, text, cls) {
+  el.textContent = text;
+  el.className = "pill " + cls;
+}
+
+function renderState(s) {
+  $("state-seq").textContent = String(s.sequence ?? 0);
+  setPill($("policy-pill"), "POLICY: " + (s.body.policy_name || s.robot_profile), "azure");
+
+  if (s.safety.estop_active) {
+    setPill($("safety-pill"), "E-STOP ACTIVE", "danger");
+  } else if (s.safety.degraded_subsystems && s.safety.degraded_subsystems.length > 0) {
+    setPill($("safety-pill"), "DEGRADED: " + s.safety.degraded_subsystems.join(","), "warn");
+  } else {
+    setPill($("safety-pill"), "SAFETY: NOMINAL", "ok");
+  }
+  $("safety-lock").textContent = s.safety.single_writer_locked
+    ? ("LOCKED (" + (s.safety.hardware_writer_owner || "owner") + ")")
+    : "UNLOCKED";
+
+  setPill($("body-pill"), "BODY: " + s.body.mode, s.body.connected ? "ok" : "warn");
+  $("body-mode").textContent = s.body.mode;
+  $("body-flags").textContent = (s.body.armed ? "ARMED" : "DISARMED") + " / " + (s.body.play ? "PLAY" : "PAUSE");
+  $("body-hz").textContent = Number(s.body.loop_hz || 0).toFixed(1);
+
+  $("xr-headset").textContent = s.xr.headset_fresh ? ("FRESH (" + (s.xr.headset_age_ms ?? 0).toFixed(0) + "ms)") : "STALE";
+  $("xr-ctrl").textContent = s.xr.controller_fresh ? ("FRESH (" + (s.xr.controller_age_ms ?? 0).toFixed(0) + "ms)") : "STALE";
+  $("xr-body").textContent = s.xr.body_fresh ? ("FRESH (" + (s.xr.body_age_ms ?? 0).toFixed(0) + "ms)") : "STALE";
+
+  setPill($("head-pill"), s.head.state, s.head.state === "TRACKING" ? "ok" : (s.head.state === "HOLD_STALE" ? "warn" : "azure"));
+  $("head-src").textContent = s.head.source_mode;
+  $("head-pitch").textContent = radToDeg(s.head.command_pitch_rad) + " / " + radToDeg(s.head.measured_pitch_rad);
+  $("head-yaw").textContent = radToDeg(s.head.command_yaw_rad) + " / " + radToDeg(s.head.measured_yaw_rad);
+  $("head-wd").textContent = s.head.watchdog_trips + " / " + s.head.packet_age_ms + " ms";
+
+  const mapYaw = (y) => 50 - Math.max(-1, Math.min(1, y / 1.7453)) * 42;
+  const mapPitch = (p) => 50 + Math.max(-1, Math.min(1, p / 0.83775)) * 42;
+  $("head-cmd-dot").style.left = mapYaw(s.head.command_yaw_rad) + "%";
+  $("head-cmd-dot").style.top = mapPitch(s.head.command_pitch_rad) + "%";
+  $("head-meas-dot").style.left = mapYaw(s.head.measured_yaw_rad) + "%";
+  $("head-meas-dot").style.top = mapPitch(s.head.measured_pitch_rad) + "%";
+
+  setPill($("hands-pill"), "PROFILE: " + s.hands.profile, s.hands.enabled ? "azure" : "");
+  $("hand-left-status").textContent = s.hands.left.online ? "ONLINE" : (s.hands.left.last_error || "OFFLINE");
+  $("hand-right-status").textContent = s.hands.right.online ? "ONLINE" : (s.hands.right.last_error || "OFFLINE");
+  const lp = Math.round((s.hands.left.mean_closure || 0) * 100);
+  const rp = Math.round((s.hands.right.mean_closure || 0) * 100);
+  $("hand-left-bar").style.width = lp + "%";
+  $("hand-right-bar").style.width = rp + "%";
+  $("hand-left-vals").textContent = lp + "% (T:" + s.hands.left.trigger.toFixed(2) + " G:" + s.hands.left.grip.toFixed(2) + ")";
+  $("hand-right-vals").textContent = rp + "% (T:" + s.hands.right.trigger.toFixed(2) + " G:" + s.hands.right.grip.toFixed(2) + ")";
+
+  setPill($("holo-summary"), s.holographic.video_active ? "STEREO: STREAMING" : "STEREO: IDLE", s.holographic.video_active ? "ok" : "");
+  $("holo-proto").textContent = s.holographic.protocol;
+  $("holo-codec").textContent = s.holographic.codec.toUpperCase() + " @ " + s.holographic.fps + " FPS";
+  $("holo-frames").textContent = s.holographic.frames_sent + " / " + s.holographic.expired_frames;
+  $("holo-skew").textContent = s.holographic.skew_ms == null ? "--" : s.holographic.skew_ms.toFixed(2);
+  $("holo-cal").textContent = String(s.holographic.calibration_verified);
+  $("holo-sync").textContent = String(s.holographic.exposure_sync_verified);
+}
+
+async function sendRpc(action, params) {
+  const req = {
+    schema: "xvi.teleop-rpc/1",
+    request_id: "wb-" + Date.now(),
+    action,
+    params,
+  };
+  try {
+    const res = await fetch("/api/rpc", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(req),
+    });
+    const body = await res.json();
+    $("rpc-toast").textContent = (body.ok ? "OK: " : "ERR: ") + (body.message || body.error || action);
+  } catch (err) {
+    $("rpc-toast").textContent = "ERR: " + err.message;
+  }
+}
+
+$("btn-snapshot").addEventListener("click", async () => {
+  const res = await fetch("/api/snapshot", {method: "POST"});
+  const body = await res.json();
+  $("rpc-toast").textContent = body.ok ? ("Snapshot saved: " + body.path) : ("Snapshot error: " + body.error);
+});
+
+function connectWs() {
+  const proto = location.protocol === "https:" ? "wss:" : "ws:";
+  const ws = new WebSocket(proto + "//" + location.host + "/ws/state");
+  ws.onopen = () => setPill($("ws-pill"), "WS: LIVE", "ok");
+  ws.onmessage = (ev) => {
+    try { renderState(JSON.parse(ev.data)); } catch (_) {}
+  };
+  ws.onclose = () => {
+    setPill($("ws-pill"), "WS: RECONNECTING", "warn");
+    setTimeout(connectWs, 1200);
+  };
+}
+connectWs();
+
+setInterval(() => {
+  document.querySelectorAll(".cam-tile").forEach(async (tile) => {
+    const cam = tile.getAttribute("data-cam");
+    const img = tile.querySelector("img");
+    const ph = tile.querySelector(".cam-placeholder");
+    try {
+      const res = await fetch("/api/cameras/" + cam + ".jpg?t=" + Date.now());
+      if (res.status === 200) {
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+        img.dataset.url = url;
+        img.src = url;
+        img.style.display = "block";
+        ph.style.display = "none";
+      }
+    } catch (_) {}
+  });
+}, 1000);
+</script>
+</body>
+</html>

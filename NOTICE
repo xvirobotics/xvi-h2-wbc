@@ -1,0 +1,85 @@
+XVI H2 Whole-Body Control (WBC) Runtime
+Copyright (c) 2026 XVI Robotics
+
+Original source code, documentation, skills, and XVI-trained H2 WBC policy
+weights developed by XVI Robotics are governed by the MIT + No Capture License
+(MITNC-1.1, SPDX LicenseRef-MITNC-1.1; see LICENSE). Portions adapted from
+upstream open-source projects and third-party components retain their original
+licenses and notices as detailed below.
+
+================================================================================
+1. NVIDIA GR00T-WholeBodyControl / GEAR-SONIC & MotionBricks (Apache-2.0)
+================================================================================
+Portions of the C++ deployment controller (cpp/src/h2/h2_deploy_onnx_ref/,
+cpp/src/TRTInference/), PICO teleoperation stack (runtime/h2wbc_teleop/,
+runtime/sidecar/, runtime/integration/), and locomotion planner runtime
+(runtime/planner/) are derived from NVIDIA GR00T-WholeBodyControl, licensed
+under the Apache License, Version 2.0.
+
+Upstream license and notice texts are preserved in:
+  - licenses/NVIDIA-GR00T-WBC-Apache-2.0.txt
+  - licenses/NVIDIA-GR00T-WBC-DCO.txt
+  - licenses/NVIDIA-GR00T-WBC-NOTICES.txt
+  - licenses/NVIDIA-GR00T-WBC-ASSET-LICENSES.txt
+
+Summary of modifications by XVI Robotics (Apache-2.0 Section 4(b)):
+  - Added Unitree H2 31-DoF joint mapping, PD profiles, ankle roll thermal
+    error clamp, external UDP neck-target IPC, POSIX signal damping exit,
+    universal gamepad Select e-stop, and multi-encoder TRT/ORT inference.
+  - Added native Unitree H2 TensorRT FP16 locomotion planner runtime and
+    deterministic pivot/strafe kinematics.
+  - Added Wuji Hand 2 integration, bare-hand ownership gate, and holographic
+    stereo/mono FPV streaming and recording stack.
+
+================================================================================
+2. NVIDIA Open Model License (Locomotion Planner Weights)
+================================================================================
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License
+
+The locomotion planner weights (models/planner/h2_locomotion_planner.onnx) are
+derived from NVIDIA MotionBricks architecture/models and trained/fine-tuned on
+Unitree H2 retargeted locomotion trajectories. These weights are NOT covered by
+the Apache-2.0 source license and are distributed under the NVIDIA Open Model
+License Agreement (full text in licenses/NVIDIA-Open-Model-License.txt).
+
+================================================================================
+3. Training Motion Data Attribution (BONES-SEED)
+================================================================================
+The H2 whole-body control policy weights (models/h2_wbc/) and locomotion
+planner weights (models/planner/h2_locomotion_planner.onnx, h2_ref_bank.npz)
+were trained using Motion Data by Bones Studio (https://bones.studio/),
+specifically the BONES-SEED dataset retargeted to the Unitree H2 humanoid.
+The original BONES-SEED dataset is not redistributed in this repository; its
+use is governed by the BONES Motion Capture Dataset License Agreement.
+
+================================================================================
+4. Reference Motion Trajectories (reference/)
+================================================================================
+The motions listed under reference/ (squat, lunge, dance) are Unitree H2 joint
+trajectories retargeted by XVI Robotics from Motion Data by Bones Studio
+(https://bones.studio/). They are provided for reference motion replay and are
+not covered by the MITNC-1.1 or Apache-2.0 licenses of the source code.
+The original BONES-SEED data is not included; its use is subject to the BONES
+Motion Capture Dataset License Agreement.
+
+================================================================================
+5. Additional Third-Party Components
+================================================================================
+- Unitree SDK2 (git submodule at cpp/thirdparty/unitree_sdk2/, pinned commit
+  74e915b630758fe763f089528c3ff42d4396982e): BSD-3-Clause License.
+- XRoboToolkit PC Runtime & Python SDK (runtime/sidecar/xr/lib/libPXREARobotSDK.so,
+  runtime/sidecar/xr/python/, runtime/hands/build/): see licenses/XRoboToolkit.LICENSE.
+- Wuji Hand 2 Python SDK (wuji-sdk==2026.11.9, installed from PyPI into
+  .deps/wuji_sdk with SHA-256 verification): MIT License; see licenses/wuji-sdk.LICENSE.
+- Unitree H2 Robot Description Models (runtime/planner/assets/h2_description/
+  H2.xml, h2.urdf, meshes/*.stl; runtime/h2wbc_teleop/data/assets/robot_description/urdf/h2/h2.urdf):
+  Unitree Robotics (unitree_ros), BSD-3-Clause License.
+- cnpy (cpp/src/h2/h2_deploy_onnx_ref/include/cnpy.h, src/cnpy.cpp):
+  Copyright (C) 2011 Carl Rogers, MIT License; see licenses/cnpy.LICENSE.
+- PicoSHA2 (cpp/src/TRTInference/picosha2.h):
+  Copyright (C) 2017 okdshin, MIT License (full text in header).
+- xml.h (cpp/src/h2/h2_deploy_onnx_ref/include/xml.h):
+  Copyright (c) 2024-2025 Vlad Krupinskii, MIT License (full text in header).
+- Kornia-derived geometric transform helpers (runtime/h2wbc_teleop/trl/utils/kornia_transform.py)
+  and SMPL skeleton metadata (runtime/h2wbc_teleop/data/human/human_joints_info.pkl):
+  adapted via NVIDIA GR00T-WholeBodyControl, Apache-2.0 License.

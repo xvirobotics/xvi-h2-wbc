@@ -1,0 +1,7 @@
+Motion Information: squat
+==================================================
+
+joint_pos: (437, 31)
+joint_vel: (437, 31)
+body_pos: (437, 1, 3)
+body_quat: (437, 1, 4)

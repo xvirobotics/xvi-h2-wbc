@@ -1,0 +1,8 @@
+Metadata for: stand
+==============================
+
+Static standing fallback pose (50 Hz, zero joint/root velocities).
+Used internally as the initial reference for teleop and planner error fallback.
+
+Body part indexes:
+[0]

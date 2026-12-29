@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+    branches: [main, "release/**"]
+
+jobs:
+  lint-and-python:
+    name: Lint & Offline Python Tests
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test & lint tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r scripts/requirements/dev.txt pytest pyyaml numpy scipy mujoco onnxruntime opencv-python-headless pyzmq msgpack aiohttp
+
+      - name: Lint (ruff + black)
+        run: ./h2wbc lint
+
+      - name: Verify release manifest
+        run: python3 scripts/update_manifest.py --check
+
+      - name: Download planner ONNX asset for E2E test
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./h2wbc download --repo "${{ github.repository }}" --only h2_locomotion_planner.onnx
+
+      - name: Offline Python test suite
+        run: |
+          pytest runtime/xvi_teleop/tests tests/test_planner_unit.py tests/test_gamepad_replay_planner.py -q
+          python3 tests/test_source_gate.py
+          python3 tests/test_body_pose_guard.py
+
+  cpp-ort-and-parity:
+    name: C++20 ORT Build, Unit Tests & 24-Case Parity
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build pkg-config \
+            libyaml-cpp-dev libzmq3-dev cppzmq-dev libmsgpack-dev \
+            libboost-dev nlohmann-json3-dev libeigen3-dev zlib1g-dev curl
+
+      - name: Download ONNX Runtime 1.22.0 (x86_64)
+        run: |
+          mkdir -p third_party/onnxruntime
+          curl -fsSL https://github.com/microsoft/onnxruntime/releases/download/v1.22.0/onnxruntime-linux-x64-1.22.0.tgz \
+            | tar -xz --strip-components=1 -C third_party/onnxruntime
+
+      - name: Download v1.0 release models & runtime assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./h2wbc download --repo "${{ github.repository }}"
+
+      - name: Build C++ controller, unit tests & run 24-case golden parity
+        run: ./h2wbc prepare --backend ort --skip-dry-run --jobs "$(nproc)"

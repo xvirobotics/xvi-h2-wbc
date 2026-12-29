@@ -1,0 +1,10 @@
+# Wuji Hand 2 Python SDK (MIT; see licenses/wuji-sdk.LICENSE).
+# Installed into .deps/wuji_sdk by scripts/install_thor.sh and scripts/install_pc2_x86.sh
+# with pip --require-hashes --no-deps --target .deps/wuji_sdk.
+wuji-sdk==2026.11.9 \
+    --hash=sha256:32d0d61f639c82638d4a41943b67e4b4e785e61439596b9b735e03938f945fbb \
+    --hash=sha256:f3be1c25a6f4f19aaf6ce6b5248b855f828e506f3f7837de6b661bd6cae03688 \
+    --hash=sha256:e6507ed17eefd8e6a7096e8d4cc1791f3589ee52cf4588262570a33db8c4c61c \
+    --hash=sha256:7063ffff68329d478c2adfae1d9cce40f4aa215d17f680c4368cbc5a28d3ae22 \
+    --hash=sha256:28fb2e71d1322ad7a606e413253e8ef7293a1e46d721d4814d1a94769c6a41ee \
+    --hash=sha256:3dbaf4d5593cbfb86b5083f5c4b2cfd1e579d3e0de8b97bd0a23146066d6679d

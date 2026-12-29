@@ -1,0 +1,10 @@
+Metadata for: squat
+==============================
+
+Suite: Reference Motion Replay
+Retargeted reference clip: squat_001__A359 (0-263, 8.76 s @ 50 Hz)
+Attribution: Retargeted to Unitree H2 by XVI Robotics from Motion Data by Bones Studio (https://bones.studio/).
+License: Not covered by MITNC-1.1 or Apache-2.0; see reference/README.md and NOTICE.
+
+Body part indexes:
+[0]

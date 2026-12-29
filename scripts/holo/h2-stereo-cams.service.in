@@ -1,0 +1,14 @@
+[Unit]
+Description=Unitree H2 Dual Head Cameras Native 2560x1984@30fps Argus SHM (/tmp/h2camL & /tmp/h2camR)
+After=default.target
+
+[Service]
+Type=simple
+Environment=PYTHONNOUSERSITE=1
+ExecStartPre=/bin/sh -c 'rm -f /tmp/h2camL /tmp/h2camL.* /tmp/h2camR /tmp/h2camR.*'
+ExecStart=/usr/bin/python3 __REPO_ROOT__/scripts/holo/dual_cam_capture.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

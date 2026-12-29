@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Hardware Safety Guide
+    url: https://github.com/xvirobotics/xvi-h2-wbc/blob/main/docs/SAFETY.md
+    about: Read hardware interlocks and e-stop procedures before running on a physical Unitree H2.

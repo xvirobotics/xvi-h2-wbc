@@ -1,0 +1,7 @@
+Motion Information: lunge
+==================================================
+
+joint_pos: (412, 31)
+joint_vel: (412, 31)
+body_pos: (412, 1, 3)
+body_quat: (412, 1, 4)
