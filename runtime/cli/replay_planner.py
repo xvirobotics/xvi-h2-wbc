@@ -173,6 +173,7 @@ def main() -> None:
             "OMP_NUM_THREADS": "1",
             "PYTHONDONTWRITEBYTECODE": "1",
             "TQDM_DISABLE": "1",
+            "NVIDIA_TF32_OVERRIDE": os.environ.get("NVIDIA_TF32_OVERRIDE", "0"),
             "H2WBC_REFERENCE_CAPTURE_DIR": str(folder / "reference_capture"),
         }
         for k in (

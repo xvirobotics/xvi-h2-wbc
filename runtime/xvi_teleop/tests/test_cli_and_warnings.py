@@ -577,3 +577,15 @@ def test_download_models_strips_auth_on_cross_host_redirect(
     )
     assert same is not None
     assert same.get_header("Authorization") == "Bearer secret-token"
+
+
+def test_planner_launchers_match_prepare_tf32_override() -> None:
+    prepare_src = (ROOT / "scripts/prepare.py").read_text(encoding="utf-8")
+    assert '"NVIDIA_TF32_OVERRIDE": "0"' in prepare_src
+    for rel in (
+        "runtime/sidecar/one_command.py",
+        "runtime/cli/replay_planner.py",
+        "runtime/planner/onnx_planner.py",
+    ):
+        src = (ROOT / rel).read_text(encoding="utf-8")
+        assert "NVIDIA_TF32_OVERRIDE" in src, f"{rel} missing NVIDIA_TF32_OVERRIDE parity"

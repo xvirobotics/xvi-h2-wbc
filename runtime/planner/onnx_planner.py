@@ -207,6 +207,8 @@ class _TrtSessionShim:
     """ORT-compatible TensorRT GPU runner backed by build/libh2wbc_planner_trt.so."""
 
     def __init__(self, lib_path: Path, engine_path: Path) -> None:
+        # Match scripts/prepare.py trtexec build env so TensorRT Myelin accepts the cached FP16 plan.
+        os.environ.setdefault("NVIDIA_TF32_OVERRIDE", "0")
         lib = ctypes.CDLL(str(lib_path))
         lib.h2wbc_planner_trt_create.argtypes = [ctypes.c_char_p]
         lib.h2wbc_planner_trt_create.restype = ctypes.c_void_p
