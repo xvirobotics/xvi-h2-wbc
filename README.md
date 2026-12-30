@@ -142,6 +142,21 @@ Built on open-source robotics work (see [Provenance](docs/PROVENANCE.md) for pin
 - [**Wuji Hand**](https://pypi.org/project/wuji-sdk/) & [**XRoboToolkit**](https://github.com/XR-Robotics/XRoboToolkit-PC-Service) — Dexterous hand and PICO headset tracking interfaces.
 - **Hero Imagery** — Earth from [NASA Blue Marble](https://visibleearth.nasa.gov/collection/1484/blue-marble), Moon terrain from NASA/GSFC/MIT LOLA, clouds by [Solar System Scope](https://www.solarsystemscope.com/textures/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), rendered by XVI Robotics. *(Use of NASA data does not imply NASA endorsement.)*
 
+## 📝 Citation
+
+If you use XVI-H2-WBC in your research, please cite:
+
+```bibtex
+@misc{xvi2026h2wbc,
+  title        = {{XVI-H2-WBC}: Whole-Body Control for {Unitree} {H2} and {H2-Plus}},
+  author       = {{XVI Robotics}},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://github.com/xvirobotics/xvi-h2-wbc}},
+  note         = {Project page: \url{https://wbc.xvirobotics.com/}}
+}
+```
+
 ## 📄 License
 
 This repository is licensed under [**MITNC-1.1**](LICENSE) (`MIT + No Capture` — source-available, not an OSI-approved open-source license).
